@@ -18,3 +18,4 @@
 Каждый участник добавляет себя в этот список отдельным коммитом под своим аккаунтом и указывает тот же профиль в `TEAM.md`.
 
 - Дмитрий Горскин ([@dagorskin](https://github.com/dagorskin))
+- Виктория Дунина ([@Viktoriya-Dunina](https://github.com/Viktoriya-Dunina))
