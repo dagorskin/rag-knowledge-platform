@@ -19,3 +19,4 @@
 
 - Дмитрий Горскин ([@dagorskin](https://github.com/dagorskin))
 - Виктория Дунина ([@Viktoriya-Dunina](https://github.com/Viktoriya-Dunina))
+- Елизавета Федоровская ([@fedyaaas](https://github.com/fedyaaas))
