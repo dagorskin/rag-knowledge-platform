@@ -1,0 +1,48 @@
+name: Проверка репозитория
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  required-files:
+    name: Обязательные файлы
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Проверить файлы в корне репозитория
+        shell: bash
+        run: |
+          status=0
+          for file in README.md TEAM.md .gitignore .env.example; do
+            if [[ ! -f "$file" || -L "$file" ]]; then
+              echo "::error file=$file::В корне репозитория нужен обычный файл $file"
+              status=1
+            elif ! grep -q '[^[:space:]]' "$file"; then
+              echo "::error file=$file::Файл $file пуст или содержит только пробельные символы"
+              status=1
+            fi
+          done
+          exit "$status"
+
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Проверить разметку Markdown
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: "**/*.{md,markdown}"
